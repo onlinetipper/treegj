@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bombay Malik - Cricket Analyst</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; transition: all 0.5s ease; }
+
+        body {
+            background: url('https://raw.githubusercontent.com/onlinetipper/bombay/713dbeb874365c0dcfef16e063981c8decb1fc62/malikwds.jpg') no-repeat center center fixed;
+            background-size: cover;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            overflow: hidden; /* Scroll rokne ke liye animation ke waqt */
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        /* --- Dismantle Animation --- */
+        .dismantle-active {
+            pointer-events: none; /* Click ke baad buttons kaam na karein */
+        }
+
+        /* Har element ko alag disha me bhejte hain */
+        .dismantle-active .header-title { transform: translateY(-500px) rotate(45deg); opacity: 0; }
+        .dismantle-active .main-name { transform: translateX(-500px) scale(0); opacity: 0; }
+        .dismantle-active .profile-circle { transform: translateY(500px) rotate(-90deg); opacity: 0; }
+        .dismantle-active .timer-val, .dismantle-active .timer-text { transform: translateX(500px) rotate(180deg); opacity: 0; }
+        .dismantle-active .btn { transform: scale(5); opacity: 0; filter: blur(10px); }
+        .dismantle-active .footer-text { transform: translateY(300px); opacity: 0; }
+
+        /* --- Existing Styles --- */
+        .header-title { font-size: 18px; font-weight: 700; margin-bottom: 5px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .main-name { font-size: 36px; font-weight: 900; text-decoration: underline; margin-bottom: 20px; text-transform: uppercase; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .profile-circle { width: 180px; height: 180px; border-radius: 50%; border: 4px solid white; overflow: hidden; margin-bottom: 20px; box-shadow: 0px 4px 15px rgba(0,0,0,0.3); }
+        .profile-circle img { width: 100%; height: 100%; object-fit: cover; }
+        .timer-val { font-size: 80px; font-weight: 900; line-height: 1; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .timer-text { font-size: 20px; margin-bottom: 30px; font-weight: 600; }
+        
+        .btn {
+            background: #3b4cca;
+            color: white;
+            text-decoration: none;
+            padding: 18px 25px;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 18px;
+            width: 90%;
+            display: block;
+            border: 2px solid rgba(255,255,255,0.2);
+            margin-bottom: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+            animation: pulse-effect 1.5s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes pulse-effect {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        .footer-text { font-size: 22px; font-weight: 800; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <div class="header-title">✌️ Dubai No 1 Cricket Analyst ✌️</div>
+        <div class="main-name">Bombay Malik</div>
+
+        <div class="profile-circle">
+            <img src="https://raw.githubusercontent.com/onlinetipper/bombay/713dbeb874365c0dcfef16e063981c8decb1fc62/malikwds.jpg" alt="Profile">
+        </div>
+
+        <div class="timer-val" id="seconds">08</div>
+        <div class="timer-text">Seconds</div>
+
+        <a href="javascript:void(0)" onclick="startDismantle()" class="btn">
+            🚀 JOIN NOW FOR FREE CHANNEL <br> BOMBAY MALIK
+        </a>
+
+        <div class="footer-text">🤝 World Record By Bombay Malik 🤝</div>
+    </div>
+
+    <script>
+        // Timer Logic
+        let time = 8;
+        const timerElement = document.getElementById('seconds');
+        const countdown = setInterval(() => {
+            time--;
+            if (time >= 0) {
+                timerElement.innerText = time < 10 ? "0" + time : time;
+            } else {
+                clearInterval(countdown);
+            }
+        }, 1000);
+
+        // Dismantle Animation Logic
+        function startDismantle() {
+            const container = document.getElementById('mainContainer');
+            const telegramLink = "https://t.me/+1DA0C9zeFwwyMjQ1"; // Apna link yahan dalein
+
+            // Container me class add karein jo elements ko bikher degi
+            container.classList.add('dismantle-active');
+
+            // 800ms (0.8 second) ke baad Telegram par bhejein
+            setTimeout(() => {
+                window.location.href = telegramLink;
+            }, 800);
+        }
+    </script>
+</body>
+</html>
